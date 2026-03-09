@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head><script type='text/javascript' src='https://alt-61b327d4926eb.blackboard.com/sHFCfdEkCQ9BWphhLDcyxEegbJeOSbkITTApAttYxGlDHb57IBG3VacdPIz4V72sucQATrsEcLG2E-YSdlbIBwHCSCnlfT5beSl0ciyEMau-l4lr4Uu6hmNYGcgi0lAXOl2yMEmyrB3QPX8XDIY8Sn1tQu7AuYnRFiiqEA4ccURcNZJrOPjgnTdu5zrC_wq0pNy0KSBASsBU52RZw9AeXDOncWqucCLJ9jxq8X_mRdFtw6vg0aNo0CFW13pj8uBu4HMIAfe2t5SXfpRSwP3dWbAnPdGbDcJpgvLBk_jt0MMKN_0ab40NQDIYP2djnaxur72-kGNIRejjJUI4_i2yYpDId7S9DiFMZWQ6e6_HRpW1TYe_cHgoC2ZDUwiODgdUfrma2NP3V32f2sHuL_q7yAAQhEh_Ry-wobUzRrZNFce8uugYKqhHYYiIKUS-WbiluxnmLtlBkiuwx_NktijsbdIaysvYIIEDIza2lm_p2sShyLipBovUpPERQ4O5g7Jt1mTF5cPcjWmdZpMFeH9vq9WOMhSeF7VhkRBSy6X10zUmbAqqZIiXsIQeyyNOweVS_6mVQKEYjSf-yMddCQgio4ehrVvJmd2L6q47eb2DBDQhJ3Ar8paH6swFkgwQjvDDjr4ljd6K79v4_Xc2RTKart2OklRJs5dnFjof4RsRerbmGrbzdQJMJtxfCEAd16S_4cps20mBG0llXO7Q-IzBz2xYcf3sosThEctac_A7C3ecVR36qMPldt0iH9yLsU-mdi8Xv74c4s_EedEp7D-WbobSUtEKgcnGDjNlpwFTc0PBmbLn7ZNHUwFOWab-pkqKxDsEh3r0NfV7As-6zhU3WUGPrxAZeuwkRniA1ecrSIeye4Zv'></script>
+<title>ExampleClient.java</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<style type="text/css">
+<!--
+body {color: #000000; background-color: #ffffff; font-family: monospace}
+pre {color: #000000; background-color: #ffffff; font-family: monospace}
+table {color: #404040; background-color: #e9e8e2; font-family: monospace}
+.ST1 {color: #969696; font-family: monospace; font-weight: bold}
+.ST2 {font-family: monospace; font-weight: bold}
+.comment {color: #969696}
+.ST5 {font-family: monospace; font-weight: bold; font-style: italic}
+.ST4 {color: #ce54b8; font-family: monospace; font-style: italic}
+.ST0 {color: #287bde}
+.ST3 {color: #ce54b8}
+.string {color: #1e9347}
+.literal {color: #336bdd}
+-->
+</style>
+</head>
+<body>
+<table width="100%"><tr><td align="center">C:\Users\ctubb\OneDrive\Documents\NetBeansProjects\socketsExamples\src\main\java\nrs\cajt\socketsexamples\ExampleClient.java</td></tr></table>
+<pre>
+ 1 <span class="comment">/*</span>
+ 2 <span class="comment"> * Click </span><span class="ST0">nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt</span><span class="comment"> to change this license</span>
+ 3 <span class="comment"> * Click </span><span class="ST0">nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java</span><span class="comment"> to edit this template</span>
+ 4 <span class="comment"> */</span>
+ 5 <span class="literal">package</span> nrs.cajt.socketsexamples;
+ 6 
+ 7 <span class="comment">/**</span>
+ 8 <span class="comment"> *</span>
+ 9 <span class="comment"> * </span><span class="ST1">@author</span> <span class="comment">ctubb</span>
+10  <span class="comment">*/</span>
+11 <span class="literal">import</span> java.io.*;
+12 <span class="literal">import</span> java.net.*;
+13 <span class="literal">public</span> <span class="literal">class</span> <span class="ST2">ExampleClient</span> {
+14   
+15     <span class="comment">// Initialize socket and input/output streams</span>
+16     <span class="literal">private</span> Socket <span class="ST3">s</span> = <span class="literal">null</span>;
+17     <span class="literal">private</span> DataInputStream <span class="ST3">in</span> = <span class="literal">null</span>;
+18     <span class="literal">private</span> DataOutputStream <span class="ST3">out</span> = <span class="literal">null</span>;
+19 
+20     <span class="comment">// Constructor to put IP address and port</span>
+21     <span class="literal">public</span> <span class="ST2">ExampleClient</span>(String addr, <span class="literal">int</span> port)
+22     {
+23         <span class="comment">// Establish a connection</span>
+24         <span class="literal">try</span> {
+25             <span class="ST3">s</span> = <span class="literal">new</span> Socket(addr, port);
+26             System.<span class="ST4">out</span>.println(<span class="string">&quot;</span><span class="string">Connected</span><span class="string">&quot;</span>);
+27 
+28             <span class="comment">// Takes input from terminal</span>
+29             <span class="ST3">in</span> = <span class="literal">new</span> DataInputStream(System.<span class="ST4">in</span>);
+30 
+31             <span class="comment">// Sends output to the socket</span>
+32             <span class="ST3">out</span> = <span class="literal">new</span> DataOutputStream(<span class="ST3">s</span>.getOutputStream());
+33         }
+34         <span class="literal">catch</span> (UnknownHostException u) {
+35             System.<span class="ST4">out</span>.println(u);
+36             <span class="literal">return</span>;
+37         }
+38         <span class="literal">catch</span> (IOException i) {
+39             System.<span class="ST4">out</span>.println(i);
+40             <span class="literal">return</span>;
+41         }
+42 
+43         <span class="comment">// String to read message from input</span>
+44         String m = <span class="string">&quot;&quot;</span>;
+45 
+46         <span class="comment">// Keep reading until &quot;Over&quot; is input</span>
+47         <span class="literal">while</span> (!m.equals(<span class="string">&quot;</span><span class="string">Over</span><span class="string">&quot;</span>)) {
+48             <span class="literal">try</span> {
+49                 m = <span class="ST3">in</span>.readLine();
+50                 <span class="ST3">out</span>.writeUTF(m);
+51             }
+52             <span class="literal">catch</span> (IOException i) {
+53                 System.<span class="ST4">out</span>.println(i);
+54             }
+55         }
+56 
+57         <span class="comment">// Close the connection</span>
+58         <span class="literal">try</span> {
+59             <span class="ST3">in</span>.close();
+60             <span class="ST3">out</span>.close();
+61             <span class="ST3">s</span>.close();
+62         }
+63         <span class="literal">catch</span> (IOException i) {
+64             System.<span class="ST4">out</span>.println(i);
+65         }
+66     }
+67 
+68     <span class="literal">public</span> <span class="literal">static</span> <span class="literal">void</span> <span class="ST5">main</span>(String[] args) {
+69         ExampleClient c = <span class="literal">new</span> ExampleClient(<span class="string">&quot;</span><span class="string">127.0.0.1</span><span class="string">&quot;</span>, 5000);
+70     }
+71     
+72 }
+73 
+</pre></body>
+</html>
